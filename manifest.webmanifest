@@ -1,0 +1,18 @@
+{
+  "name": "LocalKit — Private Offline Toolbox",
+  "short_name": "LocalKit",
+  "description": "Zero-upload, browser-sandboxed local tools for images, PDFs, data, text, files, design, media, and utilities.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f172a",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
