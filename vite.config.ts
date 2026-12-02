@@ -53,12 +53,12 @@ function offlinePwaPlugin(): Plugin {
         short_name: 'LocalKit',
         description:
           'Zero-upload, browser-sandboxed local tools for images, PDFs, data, text, files, design, media, and utilities.',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         theme_color: '#0f172a',
         background_color: '#ffffff',
-        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+        icons: [{ src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       };
       fs.writeFileSync(
         path.join(distDir, 'manifest.webmanifest'),
@@ -72,7 +72,7 @@ function offlinePwaPlugin(): Plugin {
           const full = path.join(dir, entry.name);
           if (entry.isDirectory()) {
             walk(full, nextRel);
-          } else if (entry.name !== 'sw.js') {
+          } else if (entry.name !== 'sw.js' && !entry.name.startsWith('.')) {
             precache.push(`./${nextRel}`);
           }
         }
@@ -123,6 +123,7 @@ self.addEventListener('fetch', (event) => {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [react(), tailwindcss(), strictZeroNetworkCsp(), offlinePwaPlugin()],
   resolve: {
     alias: {

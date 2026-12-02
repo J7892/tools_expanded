@@ -163,7 +163,7 @@ export function App() {
           }}
           className="flex items-center gap-2.5 cursor-pointer"
         >
-          <img src="/icon.svg" alt="" className="size-6 rounded-md" />
+          <img src="./icon.svg" alt="" className="size-6 rounded-md" />
           {!sidebarCollapsed && (
             <span className="text-sm font-semibold tracking-tight text-fg">LocalKit</span>
           )}
